@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeri Pemandangan</title>
+    <style>
+
+      
+        /* Reset Margin dan padding */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            padding: 40px 20px;
+            overflow-x: hidden;
+        }
+
+        /* Header Utama */
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding: 20px;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            color: #38bdf8;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+            font-family: times new roman;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: #94a3b8;
+            font-display: Roboto;
+        }
+
+        /* Container Galeri Utama */
+        .gallery-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 70px;
+        }
+
+        /* Kartu Pemandangan */
+        .card {
+            background-color: #1e293b;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.4);
+            display: flex;
+            flex-direction: column;
+        }
+
+        @media (min-width: 768px) {
+            .card {
+                flex-direction: row;
+                align-items: center;
+            }
+            /* Kartu genap gambar disebelah kanan */
+            .card:nth-child(even) {
+                flex-direction: row-reverse;
+            }
+        }
+
+        /* Container Gambar */
+        .card-img-box {
+            flex: 1;
+            overflow: hidden;
+            position: relative;
+            min-height: 320px;
+        }
+
+        .card-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+
+        /* Efek Zoom Gambar Saat Hover */
+        .card:hover .card-img-box img {
+            transform: scale(1.08);
+        }
+
+        /* Container Penjelasan Teks */
+        .card-text {
+            flex: 1;
+            padding: 35px;
+        }
+
+        .card-text .badge {
+            display: inline-block;
+            padding: 6px 14px;
+            background-color: rgba(56, 189, 248, 0.15);
+            color: #38bdf8;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .card-text h2 {
+            font-size: 1.8rem;
+            color: #f1f5f9;
+            margin-bottom: 15px;
+        }
+
+        .card-text p {
+            color: #cbd5e1;
+            line-height: 1.8;
+            font-size: 1rem;
+            text-align: justify;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 80px;
+            padding: 20px;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        /* ==========================================================
+           ANIMASI IN & OUT PADA FOTO & TEKS (CSS SCROLL-DRIVEN)
+           ========================================================== */
+
+        /* Animasi Masuk & Keluar Gambar dari Kiri */
+        @keyframes slideInOutLeft {
+            entry 0% {
+                opacity: 0;
+                transform: translateX(-80px) scale(0.9);
+            }
+            entry 100% {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+            exit 0% {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+            exit 100% {
+                opacity: 0;
+                transform: translateX(-80px) scale(0.9);
+            }
+        }
+
+        /* Animasi Masuk & Keluar Teks dari Kanan */
+        @keyframes slideInOutRight {
+            entry 0% {
+                opacity: 0;
+                transform: translateX(80px) scale(0.9);
+            }
+            entry 100% {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+            exit 0% {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+            exit 100% {
+                opacity: 0;
+                transform: translateX(80px) scale(0.9);
+            }
+        }
+
+        /* Penerapan Animasi Scroll pada Elemen */
+        @supports (animation-timeline: view()) {
+            .card-img-box {
+                animation: slideInOutLeft linear both;
+                animation-timeline: view();
+                animation-range: entry 10% exit 90%;
+            }
+
+            .card-text {
+                animation: slideInOutRight linear both;
+                animation-timeline: view();
+                animation-range: entry 10% exit 90%;
+            }
+
+            /* Untuk kartu genap, arah balikkan animasi agar lebih dinamis */
+            .card:nth-child(even) .card-img-box {
+                animation-name: slideInOutRight;
+            }
+
+            .card:nth-child(even) .card-text {
+                animation-name: slideInOutLeft;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>PEMANDANGAN ALAM</h1>
+        <p>kumpulan foto foto alam</p>
+    </header>
+
+    <main class="gallery-container">
+
+        <article class="card">
+            <div class="card-img-box">
+                <img src="1000146886.jpeg" alt="Gunung Bromo">
+            </div>
+            <div class="card-text">
+                <span class="badge">Jawa Timur</span>
+                <h2>Pemandangan Sore Hari</h2>
+                <p>
+                    Foto ini menampilkan suasana senja atau fajar yang tenang di pedesaan, dengan langit sore bergradasi biru tua dan kemerahan di atas hamparan sawah hijau yang luas, menciptakan kesan damai dan sejuk.
+                </p>
+            </div>
+        </article>
+
+        <article class="card">
+            <div class="card-img-box">
+                <img src="1000154648.jpeg" alt="Raja Ampat">
+            </div>
+            <div class="card-text">
+                <span class="badge">Jawa Timur</span>
+                <h2>Matahari Sore Hari</h2>
+                <p>
+                    Foto ini menangkap suasana senja atau fajar yang memesona di area perkebunan pedesaan, di mana matahari bersinar hangat di balik tumpukan awan tipis. Komposisi gambar dipermanis dengan teknik framing alami dari rimbunnya tanaman hijau yang subur di bagian depan dan samping, menciptakan kesan pemandangan yang asri, tenang, serta menyegarkan mata
+                </p>
+            </div>
+        </article>
+
+        <article class="card">
+            <div class="card-img-box">
+                <img src="1000154652.jpeg" alt="Air Terjun">
+            </div>
+            <div class="card-text">
+                <span class="badge">Jawa Timur</span>
+                <h2>Foto Tower</h2>
+                <p>
+                    Foto ini menampilkan sebuah tower seluler (BTS - Base Transceiver Station) berbentuk rangka baja (lattice tower) yang berdiri tegak melawan latar belakang langit biru cerah. Di bagian puncak tower terdapat berbagai perangkat antena yang berfungsi untuk memancarkan dan menerima sinyal telekomunikasi guna mendukung jaringan komunikasi nirkabel di area sekitarnya.
+                </p>
+            </div>
+        </article>
+
+        <article class="card">
+            <div class="card-img-box">
+                <img src="1000155665.jpeg" alt="Pantai Nusa Penida">
+            </div>
+            <div class="card-text">
+                <span class="badge">Jawa Timur</span>
+                <h2>Gunung Di Pagi Hari</h2{>
+                <p>
+                    Foto ini menampilkan keindahan suasana pagi atau senja di area pedesaan, yang ditandai dengan siluet pepohonan dan pohon pisang yang rimbun di bagian depan. Di latar belakang, terlihat samar bayangan sebuah gunung yang megah di balik kabut tipis, sementara bulan bulat terang bersinar di antara pepohonan, menciptakan suasana yang tenang, damai, dan estetik.
+                </p>
+            </div>
+        </article>
+
+        <article class="card">
+            <div class="card-img-box">
+                <img src="1000161470.jpeg" alt="Puncak Gunung Pagi">
+            </div>
+            <div class="card-text">
+                <span class="badge">Jawa Timur</span>
+                <h2>Kebun Di Sore Hari</h2>
+                <p>
+                    Foto ini menampilkan suasana pedesaan yang asri dan menenangkan di sore hari, dengan hamparan ladang hijau yang subur di bagian depan. Di latar tengah tampak deretan pepohonan rindang serta pohon pisang, sementara siluet ranting dan dedaunan di bagian atas menciptakan efek bingkai alami yang mempermanis komposisi foto di bawah langit senja yang hangat.
+                </p>
+            </div>
+        </article>
+
+        <article class="card">
+            <div class="card-img-box">
+                <img src="IMG_20260723_172042.jpeg" alt="Danau Pegunungan">
+            </div>
+            <div class="card-text">
+                <span class="badge">Jawa Timur</span>
+                <h2>Langit Siang Hari</h2>
+                <p>
+                    Foto ini menampilkan hamparan langit biru cerah dengan formasi awan putih tipis yang membentang secara vertikal, tampak seperti sisa jejak uap atau awan cirrus yang unik. Di sisi kiri, terdapat siluet dedaunan pohon yang rimbun menghiasi sudut bingkai foto, menciptakan kombinasi pemandangan alam yang segar dan menyejukkan mata.
+                </p>
+            </div>
+        </article>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Galeri Pemandangan Alam — Ziyy_editing</p>
+    </footer>
+
+</body>
+  <head><link rel="Stylesheet" harf="style.css"></head>
+</html>
